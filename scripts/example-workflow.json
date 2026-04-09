@@ -1,0 +1,17 @@
+{
+  "name": "scrape-products",
+  "config": {
+    "headless": true,
+    "delay": 1500,
+    "retries": 3,
+    "concurrency": 2,
+    "userAgent": "random"
+  },
+  "steps": [
+    { "action": "navigate", "url": "https://example.com/products" },
+    { "action": "waitFor", "selector": ".product-grid", "timeout": 5000 },
+    { "action": "capture", "selector": ".product-card", "as": "products" },
+    { "action": "save", "variable": "products", "output": "products.json", "format": "json" },
+    { "action": "screenshot", "output": "result.png" }
+  ]
+}

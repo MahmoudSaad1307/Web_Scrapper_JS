@@ -1,0 +1,31 @@
+{
+  "name": "books-toscrape",
+  "config": {
+    "headless": true,
+    "delay": 1200,
+    "retries": 3,
+    "concurrency": 1,
+    "userAgent": "random"
+  },
+  "steps": [
+    { "action": "navigate", "url": "https://books.toscrape.com/" },
+    { "action": "waitFor", "selector": ".product_pod", "timeout": 8000 },
+    {
+      "action": "paginate",
+      "nextSelector": ".next > a",
+      "maxPages": 5,
+      "captureSelector": ".product_pod",
+      "as": "books"
+    },
+    {
+      "action": "save",
+      "variable": "books",
+      "output": "books.json",
+      "format": "json"
+    },
+    {
+      "action": "screenshot",
+      "output": "books-final.png"
+    }
+  ]
+}

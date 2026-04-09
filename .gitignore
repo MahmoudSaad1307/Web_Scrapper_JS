@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+.scraper.db
+.scraper-session.json
+.scraper-state.json
+.env

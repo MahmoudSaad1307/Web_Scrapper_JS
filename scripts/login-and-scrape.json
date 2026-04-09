@@ -1,0 +1,16 @@
+{
+  "name": "login-and-scrape",
+  "config": {
+    "headless": true,
+    "delay": 1000,
+    "retries": 3,
+    "concurrency": 2,
+    "userAgent": "random"
+  },
+  "steps": [
+    { "action": "navigate", "url": "https://example.com/account" },
+    { "action": "waitFor", "selector": ".dashboard", "timeout": 6000 },
+    { "action": "capture", "selector": ".order-row", "as": "orders" },
+    { "action": "save", "variable": "orders", "output": "orders.json", "format": "json" }
+  ]
+}

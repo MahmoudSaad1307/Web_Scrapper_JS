@@ -1,0 +1,21 @@
+{
+  "name": "paginate-products",
+  "config": {
+    "headless": true,
+    "delay": 1200,
+    "retries": 3,
+    "concurrency": 2,
+    "userAgent": "random"
+  },
+  "steps": [
+    { "action": "navigate", "url": "https://example.com/products" },
+    {
+      "action": "paginate",
+      "nextSelector": ".next-page",
+      "maxPages": 10,
+      "captureSelector": ".product-card",
+      "as": "products"
+    },
+    { "action": "save", "variable": "products", "output": "products.csv", "format": "csv" }
+  ]
+}
